@@ -1,27 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
+import { clearStoredSuiteUser, getStoredSuiteUser, type SuiteUserContext } from "@/lib/suiteBridge";
 
-/** Avatar+name chip shown when logged in; clicking opens a confirm dialog
- * (avatar/name/question + 취소/로그아웃) instead of signing out immediately. */
-export default function UserChip() {
+/** Avatar+name chip shown when logged in (NextAuth or Signnith suite handoff);
+ * clicking opens a confirm dialog instead of signing out immediately. */
+export default function UserChip({ suiteUser }: { suiteUser?: SuiteUserContext | null }) {
   const { data: session } = useSession();
   const [confirming, setConfirming] = useState(false);
+  const [storedUser, setStoredUser] = useState<SuiteUserContext | null>(null);
 
-  if (!session) return null;
+  useEffect(() => {
+    setStoredUser(getStoredSuiteUser());
+  }, [suiteUser]);
 
-  const initial = session.user?.name?.slice(0, 1) ?? "?";
+  const activeSuiteUser = suiteUser ?? storedUser;
+  const displayName = session?.user?.name || activeSuiteUser?.name || "";
+  const displayImage = session?.user?.image || activeSuiteUser?.avatar || "";
+  const isSuiteOnly = !session && Boolean(activeSuiteUser?.name);
+
+  if (!displayName) return null;
+
+  const initial = displayName.slice(0, 1) || "?";
 
   return (
     <>
-      <button className="useridchip" onClick={() => setConfirming(true)} title="로그아웃">
-        {session.user?.image ? (
-          <img src={session.user.image} alt="" referrerPolicy="no-referrer" />
+      <button
+        className="useridchip"
+        onClick={() => setConfirming(true)}
+        title={isSuiteOnly ? "Signnith 로그인 연동" : "로그아웃"}
+      >
+        {displayImage ? (
+          <img src={displayImage} alt="" referrerPolicy="no-referrer" />
         ) : (
           <span className="useridchip__fallback">{initial}</span>
         )}
-        <span className="useridchip__name">{session.user?.name}</span>
+        <span className="useridchip__name">{displayName}</span>
       </button>
       {confirming && (
         <div className="logoutmodal__overlay" onClick={() => setConfirming(false)}>
@@ -33,19 +48,32 @@ export default function UserChip() {
             >
               ×
             </button>
-            {session.user?.image ? (
-              <img className="logoutmodal__avatar" src={session.user.image} alt="" referrerPolicy="no-referrer" />
+            {displayImage ? (
+              <img className="logoutmodal__avatar" src={displayImage} alt="" referrerPolicy="no-referrer" />
             ) : (
               <span className="logoutmodal__avatar logoutmodal__avatar--fallback">{initial}</span>
             )}
-            <div className="logoutmodal__name">{session.user?.name}</div>
-            <div className="logoutmodal__question">로그아웃 하시겠습니까?</div>
+            <div className="logoutmodal__name">{displayName}</div>
+            <div className="logoutmodal__question">
+              {isSuiteOnly ? "Signnith 로그인 연동을 해제하시겠습니까?" : "로그아웃 하시겠습니까?"}
+            </div>
             <div className="logoutmodal__actions">
               <button className="logoutmodal__cancel" onClick={() => setConfirming(false)}>
                 취소
               </button>
-              <button className="logoutmodal__confirm" onClick={() => signOut()}>
-                로그아웃
+              <button
+                className="logoutmodal__confirm"
+                onClick={() => {
+                  if (isSuiteOnly) {
+                    clearStoredSuiteUser();
+                    setStoredUser(null);
+                    setConfirming(false);
+                  } else {
+                    signOut();
+                  }
+                }}
+              >
+                {isSuiteOnly ? "연동 해제" : "로그아웃"}
               </button>
             </div>
           </div>

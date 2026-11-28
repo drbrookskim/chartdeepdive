@@ -7,10 +7,37 @@ export interface SuiteSignalContext {
   period: string;
 }
 
+export interface SuiteUserContext {
+  name: string;
+  avatar: string;
+}
+
 export interface SuiteContext {
   from: string;
   theme: string;
   signal: SuiteSignalContext | null;
+  user: SuiteUserContext | null;
+}
+
+const SUITE_USER_STORAGE_KEY = "cdd_suite_user";
+
+export function getStoredSuiteUser(): SuiteUserContext | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(SUITE_USER_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SuiteUserContext;
+    return parsed && parsed.name ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function clearStoredSuiteUser(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(SUITE_USER_STORAGE_KEY);
+  } catch {}
 }
 
 export function readSuiteContextFromParams(params: URLSearchParams): SuiteContext {
@@ -22,6 +49,19 @@ export function readSuiteContextFromParams(params: URLSearchParams): SuiteContex
       confRaw !== null ||
       scoreRaw !== null,
   );
+  const uName = params.get("u_name") ?? "";
+  const uAvatar = params.get("u_avatar") ?? "";
+  let user: SuiteUserContext | null = uName ? { name: uName, avatar: uAvatar } : null;
+
+  if (typeof window !== "undefined") {
+    if (user) {
+      try {
+        window.sessionStorage.setItem(SUITE_USER_STORAGE_KEY, JSON.stringify(user));
+      } catch {}
+    } else {
+      user = getStoredSuiteUser();
+    }
+  }
 
   return {
     from: params.get("from") ?? "",
@@ -36,6 +76,7 @@ export function readSuiteContextFromParams(params: URLSearchParams): SuiteContex
           period: params.get("sig_period") ?? "",
         }
       : null,
+    user,
   };
 }
 

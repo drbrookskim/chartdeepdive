@@ -160,8 +160,9 @@ function ChartInner() {
   // (and patterns) requires signing in, prompted via toggleLayer/
   // togglePatterns below. Force those defaults off once we know for sure
   // there's no session (not just still loading).
+  const isSuiteAuthed = Boolean(suiteCtx.user?.name);
   useEffect(() => {
-    if (sessionStatus === "loading" || session) return;
+    if (sessionStatus === "loading" || session || isSuiteAuthed) return;
     setLayers((prev) => ({
       ...prev,
       ema: false,
@@ -176,7 +177,7 @@ function ChartInner() {
       inflection: false,
     }));
     setShowPatterns(false);
-  }, [session, sessionStatus]);
+  }, [session, sessionStatus, isSuiteAuthed]);
   const [reloadKey, setReloadKey] = useState(0);
   const [markets, setMarkets] = useState<{ KR: boolean; US: boolean }>({
     KR: true,
@@ -405,7 +406,7 @@ function ChartInner() {
             US
           </button>
         </div>
-        <UserChip />
+        <UserChip suiteUser={suiteCtx.user} />
         <ThemeToggle />
       </header>
 
