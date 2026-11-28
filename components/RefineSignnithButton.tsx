@@ -138,7 +138,6 @@ export default function RefineSignnithButton({
   };
 
   const handleClick = () => {
-    onClick();
     const st = stateRef.current;
     if (!st || st.phase !== "idle") return;
     st.timers.forEach(clearTimeout);
@@ -160,6 +159,11 @@ export default function RefineSignnithButton({
           setTimeout(() => {
             st.K.t = 1;
           }, 140),
+        );
+        st.timers.push(
+          setTimeout(() => {
+            onClick();
+          }, 350),
         );
       }, 900),
     );

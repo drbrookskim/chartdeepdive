@@ -500,7 +500,8 @@ function ChartInner() {
                 feedbackScore: fbScore,
                 feedbackSummary: `signal=${overallSignal},top_pattern=${pat}`,
               });
-              window.open(url, "_blank");
+              const win = window.open(url, "_blank");
+              if (!win) window.location.href = url;
             }}
           />
         </div>
