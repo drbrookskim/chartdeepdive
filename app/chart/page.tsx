@@ -10,6 +10,7 @@ import AuthPromptModal from "@/components/AuthPromptModal";
 import LayerControls from "@/components/LayerControls";
 import SignalPopover from "@/components/SignalPopover";
 import SearchBox from "@/components/SearchBox";
+import RefineSignnithButton from "@/components/RefineSignnithButton";
 import type { LayerState } from "@/components/ChartStack";
 import type { Pattern } from "@/lib/analysis/patterns";
 import {
@@ -478,10 +479,12 @@ function ChartInner() {
               <strong>Signnith에서 전달된 종목 컨텍스트</strong>
             )}
           </div>
-          <button
-            type="button"
-            className="signalbtn"
-            style={{ borderColor: "rgba(255,138,0,0.45)" }}
+          <RefineSignnithButton
+            isDark={
+              typeof document !== "undefined"
+                ? (document.documentElement.getAttribute("data-theme") || suiteCtx.theme || "dark") !== "light"
+                : true
+            }
             onClick={() => {
               const fbScore =
                 overallSignal === 1 ? 0.6 : overallSignal === -1 ? -0.6 : 0;
@@ -499,9 +502,7 @@ function ChartInner() {
               });
               window.open(url, "_blank");
             }}
-          >
-            Signnith로 되먹임 전송
-          </button>
+          />
         </div>
       )}
 
