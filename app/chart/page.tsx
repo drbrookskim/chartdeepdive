@@ -452,11 +452,12 @@ function ChartInner() {
             justifyContent: "space-between",
             gap: "12px",
             flexWrap: "wrap",
-            padding: "8px 16px",
+            padding: "8px 20px",
             margin: "18px 18px 0",
-            borderRadius: "10px",
-            border: "1px solid rgba(255,138,0,0.35)",
-            background: "rgba(255,138,0,0.08)",
+            borderRadius: "9999px",
+            border: "1px solid rgba(255,255,255,0.18)",
+            background: "#084653",
+            color: "#ffffff",
             fontSize: "0.82rem",
           }}
         >

@@ -9,16 +9,16 @@
    outside either brand spec's scope, so they're kept as-is across the swap. */
 
 :root {
-  --bg: #ffffff;
+  --bg: #f3f3f3;
   --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --surface-3: #e0e2e6;
-  --border: #dddddd;
-  --text: #181d26;
-  --text-muted: #333840;
-  --text-faint: #9297a0;
-  --accent: #181d26;
-  --accent-soft: #eceef0;
+  --surface-2: #e1d9db;
+  --surface-3: #d8cfd1;
+  --border: rgba(30, 69, 81, 0.14);
+  --text: #000000;
+  --text-muted: #1e4551;
+  --text-faint: #4a5e65;
+  --accent: #1e4551;
+  --accent-soft: rgba(30, 69, 81, 0.10);
   --accent-ink: #ffffff;
   --up: #c8433f;
   --down: #3667c2;
@@ -30,7 +30,7 @@
   --cross: #b8952e;
   --elliott: #39ff14;
   --neon: #39ff14;
-  --shadow: 0 1px 2px rgba(24, 29, 38, 0.05), 0 8px 20px rgba(24, 29, 38, 0.06);
+  --shadow: 0 1px 2px rgba(30, 69, 81, 0.05), 0 8px 20px rgba(30, 69, 81, 0.06);
   --radius: 10px;
   --radius-btn: 12px;
   /* DM Sans is only for the "Chart Deep Dive" wordmark — was named --serif
@@ -47,28 +47,28 @@
     sans-serif;
   --mono: SFMono-Regular, ui-monospace, Menlo, Monaco, "Cascadia Code",
     Consolas, monospace;
-  --cb-bg: #eef1f6; --cb-bg-hover: #e4e8f0;
-  --cb-text: rgba(15,23,42,.82); --cb-strong: #0f172a;
-  --cb-placeholder: rgba(15,23,42,.38); --cb-muted: rgba(15,23,42,.5);
-  --cb-key: rgba(15,23,42,.07); --cb-key-on: rgba(15,23,42,.18);
+  --cb-bg: #ffffff; --cb-bg-hover: #e1d9db;
+  --cb-text: rgba(0,0,0,.86); --cb-strong: #000000;
+  --cb-placeholder: rgba(30,69,81,.48); --cb-muted: rgba(30,69,81,.62);
+  --cb-key: rgba(30,69,81,.09); --cb-key-on: rgba(230,188,96,.32);
 }
 
 :root[data-theme="dark"] {
-  --cb-bg: #1c212e; --cb-bg-hover: #252b3b;
-  --cb-text: rgba(255,255,255,.85); --cb-strong: #fff;
-  --cb-placeholder: rgba(255,255,255,.38); --cb-muted: rgba(255,255,255,.52);
-  --cb-key: rgba(255,255,255,.08); --cb-key-on: rgba(255,255,255,.22);
-  --bg: #101010;
-  --surface: #1a1a1a;
-  --surface-2: #1a1a1a;
-  --surface-3: #242424;
-  --border: #3d3a39;
-  --text: #f2f2f2;
-  --text-muted: #bdbdbd;
-  --text-faint: #8b949e;
-  --accent: #00d992;
-  --accent-soft: rgba(0, 217, 146, 0.14);
-  --accent-ink: #101010;
+  --cb-bg: #242733; --cb-bg-hover: #404353;
+  --cb-text: rgba(255,255,255,.88); --cb-strong: #ffffff;
+  --cb-placeholder: rgba(255,255,255,.45); --cb-muted: rgba(255,255,255,.58);
+  --cb-key: rgba(255,255,255,.10); --cb-key-on: rgba(92,201,148,.28);
+  --bg: #363848;
+  --surface: #242733;
+  --surface-2: #404353;
+  --surface-3: #4b4f61;
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #ffffff;
+  --text-muted: #e2e4ec;
+  --text-faint: #b0b4c3;
+  --accent: #5cc994;
+  --accent-soft: rgba(92, 201, 148, 0.16);
+  --accent-ink: #242733;
   --up: #ec6a63;
   --down: #7aa3ee;
   --reversal: #eba05b;
@@ -85,21 +85,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --cb-bg: #1c212e; --cb-bg-hover: #252b3b;
-    --cb-text: rgba(255,255,255,.85); --cb-strong: #fff;
-    --cb-placeholder: rgba(255,255,255,.38); --cb-muted: rgba(255,255,255,.52);
-    --cb-key: rgba(255,255,255,.08); --cb-key-on: rgba(255,255,255,.22);
-    --bg: #101010;
-    --surface: #1a1a1a;
-    --surface-2: #1a1a1a;
-    --surface-3: #242424;
-    --border: #3d3a39;
-    --text: #f2f2f2;
-    --text-muted: #bdbdbd;
-    --text-faint: #8b949e;
-    --accent: #00d992;
-    --accent-soft: rgba(0, 217, 146, 0.14);
-    --accent-ink: #101010;
+    --cb-bg: #242733; --cb-bg-hover: #404353;
+    --cb-text: rgba(255,255,255,.88); --cb-strong: #ffffff;
+    --cb-placeholder: rgba(255,255,255,.45); --cb-muted: rgba(255,255,255,.58);
+    --cb-key: rgba(255,255,255,.10); --cb-key-on: rgba(92,201,148,.28);
+    --bg: #363848;
+    --surface: #242733;
+    --surface-2: #404353;
+    --surface-3: #4b4f61;
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #ffffff;
+    --text-muted: #e2e4ec;
+    --text-faint: #b0b4c3;
+    --accent: #5cc994;
+    --accent-soft: rgba(92, 201, 148, 0.16);
+    --accent-ink: #242733;
     --up: #ec6a63;
     --down: #7aa3ee;
     --reversal: #eba05b;
@@ -126,11 +126,21 @@ body {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: linear-gradient(135deg, #e1eef3 0%, #f3f3f3 50%, #fafafa 100%) fixed;
   color: var(--text);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    background: var(--bg);
+  }
 }
 
 ::selection {
