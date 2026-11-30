@@ -94,5 +94,5 @@ export function buildSignnithFeedbackUrl(payload: {
   if (payload.signalId) qs.set("signal_id", payload.signalId);
   qs.set("fb_score", String(payload.feedbackScore));
   qs.set("fb_summary", payload.feedbackSummary);
-  return `https://signnith.pages.dev/?${qs.toString()}`;
+  return `https://signnith.pages.dev/explore.html?${qs.toString()}`;
 }
